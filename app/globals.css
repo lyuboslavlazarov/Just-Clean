@@ -298,7 +298,7 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
 .pd-vis { position: relative; z-index: 2; width: clamp(220px, 30vw, 420px); aspect-ratio: 3 / 4; will-change: transform; }
 .pd-meta { position: relative; z-index: 2; margin-top: 18px; }
 .pd-meta h1 { font-size: clamp(32px, 4.4vw, 60px); letter-spacing: -.04em; }
-.pd-meta .price { font-size: clamp(28px, 3vw, 40px); font-weight: 600; letter-spacing: -.03em; margin: 10px 0 22px; }
+.pd-meta .pd-price { font-size: clamp(28px, 3vw, 40px); font-weight: 600; letter-spacing: -.03em; margin: 10px 0 22px; }
 .pd-body { border-top: var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding: clamp(56px, 7vw, 110px) var(--pad); max-width: 1280px; margin: 0 auto; text-align: left; }
 .pd-body p { font-size: 18px; line-height: 1.75; }
 .pd-facts { display: grid; }

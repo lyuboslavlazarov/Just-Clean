@@ -17,7 +17,9 @@ export function ProductMotion({ p, related, cod }: { p: P; related: P[]; cod: { 
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 801px)' }, (ctx) => {
+      const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
+      if (!motion) return;
       gsap.from('.pd-vis', { y: 120, rotate: -18, scale: 0.8, opacity: 0, duration: 1.3, ease: 'expo.out' });
       gsap.from('.pd-name', { xPercent: 20, opacity: 0, duration: 1.4, ease: 'expo.out' });
       gsap.from('.pd-meta > *', { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.35 });
@@ -29,7 +31,7 @@ export function ProductMotion({ p, related, cod }: { p: P; related: P[]; cod: { 
       gsap.to('.pd-vis .pv', { y: -12, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       gsap.utils.toArray<HTMLElement>('.pd-rise').forEach((el) =>
         gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-      gsap.to('.pd-related .m-htrack', { xPercent: -25, ease: 'none', scrollTrigger: { trigger: '.pd-related', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      if (wide) gsap.to('.pd-related .m-htrack', { xPercent: -25, ease: 'none', scrollTrigger: { trigger: '.pd-related', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
     });
   }, { scope: root });
 
@@ -42,7 +44,7 @@ export function ProductMotion({ p, related, cod }: { p: P; related: P[]; cod: { 
         <div className="pd-meta">
           <p className="cap">{p.brand || 'Tierra Verde'}{p.category ? ` · ${p.category}` : ''}</p>
           <h1 id="pd-h">{p.fullName}</h1>
-          <p className="price">{euro(p.price)}</p>
+          <p className="pd-price">{euro(p.price)}</p>
           <div className="btns">
             <AddToCart id={p.id} name={p.fullName} label="Добави в количката" className="btn b" />
             <Link href="/kolichka" className="btn">Към количката</Link>
