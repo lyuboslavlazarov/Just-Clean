@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { Manrope, Unbounded } from 'next/font/google';
 import { CartProvider } from '@/components/Cart';
 import { Nav } from '@/components/Nav';
+import { SiteMotion } from '@/components/motion/SiteMotion';
+import { getProducts } from '@/lib/data';
 import { getContent } from '@/lib/content';
 import { todaySofia } from '@/lib/format';
 import { getSession } from '@/lib/supabase/server';
@@ -35,7 +37,8 @@ async function TodayBar() {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [{ user, isAdmin }, c] = await Promise.all([getSession(), getContent()]);
+  const [{ user, isAdmin }, c, products] = await Promise.all([getSession(), getContent(), getProducts()]);
+  const photos = products.map((p) => p.image_url).filter((u): u is string => !!u);
   return (
     <html lang="bg" className={`${manrope.variable} ${unbounded.variable}`}>
       <body>
@@ -45,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <TodayBar />
             <Nav loggedIn={!!user} isAdmin={isAdmin} />
           </header>
-          <main id="main">{children}</main>
+          <main id="main"><SiteMotion photos={photos} />{children}</main>
           <footer className="foot">
             <div className="in">
               <b>JUST CLEAN</b>
