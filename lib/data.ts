@@ -29,3 +29,8 @@ export const getUpcomingEvents = cache(async (kind?: EventRow['kind']) => {
 
 /** Продуктът е с качена снимка → показва я; иначе рамка „СНИМКА“ */
 export const productName = (p: Pick<Product, 'name' | 'size'>) => (p.size && !/комплект/i.test(p.size) ? `${p.name}, ${p.size}` : p.name);
+
+/** Снимки на продукти, които още не са в магазина — показват се само като украса на началната страница. */
+export const HOME_DECOR: { src: string; name: string }[] = [
+  { src: '/products/tierra-verde-banya.webp', name: 'Препарат за почистване на баня с БИО мента' },
+];

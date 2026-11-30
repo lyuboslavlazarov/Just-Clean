@@ -20,9 +20,13 @@ const FLOATS: [number, 'l' | 'r', number, number, number, number][] = [
   [74, 'l', 1, 9, 22, 0.7], [80, 'r', 4, 10, -12, 1.2], [86, 'l', 5, 8, 10, 0.9], [92, 'r', 2, 9, -20, 1.1],
 ];
 
-export function HomeMotion({ c, products, services, prices, showcase }: { c: C; products: P[]; services: React.ReactNode; prices: React.ReactNode; showcase?: React.ReactNode }) {
+export function HomeMotion({ c, products, services, prices, showcase, decor = [] }: { c: C; products: P[]; services: React.ReactNode; prices: React.ReactNode; showcase?: React.ReactNode; decor?: { src: string; name: string }[] }) {
   const root = useRef<HTMLDivElement>(null);
-  const withPhoto = products.filter((p) => p.image_url);
+  // Продукти със снимка + снимки на продукти, които още не са в продажба (само за украса, без връзка)
+  const withPhoto = [
+    ...products.filter((p) => p.image_url),
+    ...decor.map((d, i) => ({ id: -1 - i, name: d.name, brand: 'Tierra Verde', price: 0, image_url: d.src })),
+  ];
   // Група продукти на първия екран: главният по средата, останалите редуват ляво/дясно
   const group = withPhoto.slice(0, 5).map((p, i) => {
     if (i === 0) return { p, x: 0, r: -2, s: 1, z: 5 };
@@ -154,10 +158,16 @@ export function HomeMotion({ c, products, services, prices, showcase }: { c: C; 
         {group.length > 0 && (
           <div className="m-group">
             {group.map(({ p, x, r, s: sc, z }) => (
-              <Link key={p.id} href={`/magazin/${p.id}`} className="m-gi" aria-label={p.name} data-x={x} data-r={r}
-                style={{ left: `calc(50% + ${x}%)`, zIndex: z, rotate: `${r}deg`, scale: String(sc) }}>
-                <ProductVisual src={p.image_url} name={p.name} />
-              </Link>
+              p.id > 0 ? (
+                <Link key={p.id} href={`/magazin/${p.id}`} className="m-gi" aria-label={p.name} data-x={x} data-r={r}
+                  style={{ left: `calc(50% + ${x}%)`, zIndex: z, rotate: `${r}deg`, scale: String(sc) }}>
+                  <ProductVisual src={p.image_url} name={p.name} />
+                </Link>
+              ) : (
+                <span key={p.id} className="m-gi" data-x={x} data-r={r} style={{ left: `calc(50% + ${x}%)`, zIndex: z, rotate: `${r}deg`, scale: String(sc) }}>
+                  <ProductVisual src={p.image_url} name={p.name} />
+                </span>
+              )
             ))}
           </div>
         )}

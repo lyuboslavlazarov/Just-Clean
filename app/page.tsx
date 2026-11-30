@@ -3,7 +3,7 @@ import { Showcase } from '@/components/motion/Showcase';
 import { PriceList } from '@/components/PriceList';
 import { ServiceCards } from '@/components/ServiceCards';
 import { getContent } from '@/lib/content';
-import { getPriceItems, getProducts, getServices, productName } from '@/lib/data';
+import { getPriceItems, getProducts, getServices, HOME_DECOR, productName } from '@/lib/data';
 
 export default async function Home() {
   const [c, services, prices, products] = await Promise.all([getContent(), getServices(), getPriceItems(), getProducts()]);
@@ -15,6 +15,7 @@ export default async function Home() {
       products={sorted.map((p) => ({ id: p.id, name: productName(p), brand: p.brand, price: p.price, image_url: p.image_url }))}
       services={<ServiceCards services={services} />}
       prices={<PriceList items={prices} />}
+      decor={HOME_DECOR.filter((d) => !products.some((p) => p.image_url === d.src))}
       showcase={<Showcase items={sorted.filter((p) => p.image_url).map((p) => ({ id: p.id, name: p.name, brand: p.brand, size: p.size, price: p.price, image_url: p.image_url! }))} />}
     />
   );
