@@ -319,3 +319,17 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
   .m-burst { min-height: 0; padding-block: 96px; }
   .m-burst-items { display: none; }
 }
+
+/* продукти, плуващи по цялата начална страница (зад съдържанието) */
+.motion { position: relative; }
+.motion > section, .motion > .m-marquee { position: relative; z-index: 1; }
+.m-floats { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.m-float { position: absolute; height: auto; max-width: 170px; min-width: 64px; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .16)); will-change: transform; user-select: none; }
+.m-services .card, .m-pill, .m-shop .pr, .cod { position: relative; }
+@media (max-width: 800px) {
+  .m-float { width: 15vw !important; min-width: 0; }
+  .m-float:nth-child(3n), .m-float.m-top { display: none; }
+  .m-float[style*='left'] { margin-left: -9vw; }
+  .m-float[style*='right'] { margin-right: -9vw; }
+}
+@media (prefers-reduced-motion: reduce) { .m-floats { display: none; } }

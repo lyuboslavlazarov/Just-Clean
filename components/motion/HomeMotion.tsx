@@ -13,9 +13,16 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 type P = { id: number; name: string; brand: string | null; price: number; image_url: string | null };
 type C = Record<string, string>;
 
+const FLOATS: [number, 'l' | 'r', number, number, number, number][] = [
+  [2, 'l', 4, 9, -14, 0.6], [5, 'r', 6, 11, 12, 1.1], [12, 'l', 1, 8, 20, 0.8], [17, 'r', 2, 10, -10, 1.3],
+  [24, 'l', 6, 10, 8, 1.0], [30, 'r', 5, 8, -22, 0.7], [37, 'l', 2, 9, 16, 1.2], [43, 'r', 3, 11, 6, 0.9],
+  [50, 'l', 5, 8, -18, 1.4], [56, 'r', 1, 9, 24, 0.8], [62, 'l', 3, 11, -6, 1.1], [68, 'r', 6, 8, 14, 1.0],
+  [74, 'l', 1, 9, 22, 0.7], [80, 'r', 4, 10, -12, 1.2], [86, 'l', 5, 8, 10, 0.9], [92, 'r', 2, 9, -20, 1.1],
+];
+
 export function HomeMotion({ c, products, services, prices }: { c: C; products: P[]; services: React.ReactNode; prices: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
-  const hero = products[0];
+  const withPhoto = products.filter((p) => p.image_url);
   const values = c.values.split(',').map((v) => v.trim()).filter(Boolean);
   const statement = c.statement.split(' ');
   const word = 'JUST CLEAN';
@@ -26,15 +33,22 @@ export function HomeMotion({ c, products, services, prices }: { c: C; products: 
       const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
       if (!motion) return;
 
-      // 1) Логото се изписва буква по буква, продуктът „пада“ върху него
+      // 1) Логото се изписва буква по буква
       gsap.from('.m-word span', { yPercent: 110, rotate: 6, duration: 1.1, ease: 'expo.out', stagger: 0.045, delay: 0.1 });
-      gsap.from('.m-hero .cap, .m-hero .m-title, .m-hero .lead, .m-hero .btns, .m-hero .kl', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.55 });
-      gsap.from('.m-stage', { yPercent: -140, rotate: -28, duration: 1.4, ease: 'bounce.out', delay: 0.35 });
+      gsap.from('.m-hero .cap, .m-hero .m-title, .m-hero .lead, .m-hero .btns, .m-hero .kl', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.45 });
 
-      // 2) При скролване продуктът се върти, а логото се отдалечава
-      gsap.timeline({ scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
-        .to('.m-stage', { rotate: wide ? 32 : 18, xPercent: wide ? 60 : 10, yPercent: 55, scale: 0.86, ease: 'none' }, 0)
-        .to('.m-word', { yPercent: -35, scale: 0.92, opacity: 0.15, ease: 'none' }, 0);
+      // 2) При скролване логото се отдалечава
+      gsap.to('.m-word', { yPercent: -35, scale: 0.92, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+
+      // Продуктите по цялата страница: всеки плува със своя скорост и се върти, докато скролваш
+      gsap.utils.toArray<HTMLElement>('.m-float').forEach((el) => {
+        const speed = Number(el.dataset.s) || 1, r = Number(el.dataset.r) || 0;
+        gsap.fromTo(el, { y: 160 * speed, rotate: r }, {
+          y: -160 * speed, rotate: r + (r > 0 ? -1 : 1) * 40 * speed, ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+        });
+        gsap.from(el, { opacity: 0, scale: 0.6, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 95%' } });
+      });
 
       // 3) Изречението се „осветява“ дума по дума
       gsap.fromTo('.m-statement span', { opacity: 0.12 }, {
@@ -105,10 +119,20 @@ export function HomeMotion({ c, products, services, prices }: { c: C; products: 
 
   return (
     <div ref={root} className="motion">
+      {withPhoto.length > 0 && (
+        <div className="m-floats" aria-hidden="true">
+          {FLOATS.map(([top, side, off, size, rot, speed], i) => {
+            const p = withPhoto[i % withPhoto.length];
+            return (
+              <img key={i} src={p.image_url!} alt="" className={'m-float' + (top < 10 ? ' m-top' : '')} data-s={speed} data-r={rot} draggable={false}
+                style={{ top: `${top}%`, [side === 'l' ? 'left' : 'right']: `${off}vw`, width: `${size}vw`, transform: `rotate(${rot}deg)` }} />
+            );
+          })}
+        </div>
+      )}
       <section className="m-hero" aria-labelledby="hero-h">
         <p className="cap">{c.hero_kicker}</p>
         <div className="m-word" aria-hidden="true">{[...word].map((ch, i) => <span key={i}>{ch === ' ' ? ' ' : ch}</span>)}</div>
-        {hero && <Link href={`/magazin/${hero.id}`} className="m-stage" aria-label={hero.name}><ProductVisual src={hero.image_url} name={hero.name} /></Link>}
         <h1 id="hero-h" className="h2 m-title pre">{c.hero_title}</h1>
         <p className="lead">{c.hero_lead}</p>
         <div className="btns">
@@ -191,7 +215,7 @@ export function HomeMotion({ c, products, services, prices }: { c: C; products: 
 
       <section className="m-burst" aria-label={`${c.cod_bold} ${c.cod_text}`}>
         <div className="m-burst-items" aria-hidden="true">
-          {products.slice(0, 8).map((p) => <ProductVisual key={p.id} src={p.image_url} name={p.name} />)}
+          {withPhoto.length > 0 && Array.from({ length: 8 }, (_, i) => withPhoto[i % withPhoto.length]).map((p, i) => <ProductVisual key={i} src={p.image_url} name={p.name} />)}
         </div>
         <div className="cod"><span><b>{c.cod_bold}</b> {c.cod_text}</span><Link href="/magazin" className="btn b s">Целият магазин →</Link></div>
       </section>
