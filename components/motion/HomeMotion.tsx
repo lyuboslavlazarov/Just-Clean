@@ -20,7 +20,7 @@ const FLOATS: [number, 'l' | 'r', number, number, number, number][] = [
   [74, 'l', 1, 9, 22, 0.7], [80, 'r', 4, 10, -12, 1.2], [86, 'l', 5, 8, 10, 0.9], [92, 'r', 2, 9, -20, 1.1],
 ];
 
-export function HomeMotion({ c, products, services, prices, showcase }: { c: C; products: P[]; services: React.ReactNode; prices: React.ReactNode; showcase?: React.ReactNode }) {
+export function HomeMotion({ c, products, services, prices, showcase, shatter }: { c: C; products: P[]; services: React.ReactNode; prices: React.ReactNode; showcase?: React.ReactNode; shatter?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const withPhoto = products.filter((p) => p.image_url);
   const hero = withPhoto[0];
@@ -152,6 +152,8 @@ export function HomeMotion({ c, products, services, prices, showcase }: { c: C; 
       <section className="m-statement" aria-label={c.statement}>
         <p aria-hidden="true">{statement.map((w, i) => <span key={i}>{w} </span>)}</p>
       </section>
+
+      {shatter}
 
       {showcase}
 
