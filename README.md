@@ -1,37 +1,37 @@
 # Just Clean
 
-**Сайт:** https://just-clean-ten.vercel.app · всяко качване в `main` го обновява автоматично (Vercel).
+**Сайт:** https://just-clean-ten.vercel.app — всяко качване в `main` го публикува автоматично (Vercel).
 
-Годишен план за почистване: клиентът попълва анкета за дома си и получава план ден по ден,
-с препаратите и времето за всяка задача. Админът управлява препаратите и задачите.
+Сайтът на Just Clean („Осмели се да почистиш“): начална страница, услуги, цени, онлайн магазин с поръчка
+(плащане при получаване), профили, годишен план за почистване с напомняния и админ панел.
 
-- Статичен сайт (`index.html`, `styles.css`, `app.js`), без build стъпка.
-- База и вход: Supabase (проект `just-clean`, Франкфурт). Схема: `supabase/schema.sql`.
-- Публичният ключ е в `config.js`; защитата е в правилата (RLS) на базата.
+- **Next.js 15** (App Router, Server Components, Server Actions), обикновен CSS, шрифтове Manrope и Unbounded.
+- **Supabase** (Франкфурт): вход с имейл и парола, Postgres с RLS, Storage (bucket `media`). Миграции: `supabase/migrations/`.
+- **Vercel**: хостинг. Базата вика `/api/cron/reminders` на всеки 15 минути (pg_cron) за напомнянията.
 
-## Как да направиш някого админ
+## Важни правила
+- Поръчка се създава само чрез `place_order` в базата: цените и начинът на получаване идват от базата.
+- Клиентът вижда само активния начин на получаване (`get_fulfillment`), не цялата таблица с настройки.
+- Всички права се проверяват в базата (RLS) и на сървъра.
 
-След като човекът си направи профил в сайта, в Supabase → SQL Editor:
+## Напомняния за годишния план
+1. **В сайта** — при вход горе има лента „Днес: N задачи“.
+2. **Известия в браузъра** — включват се от страницата на плана. Идват в избрания час (българско време).
+3. **Календар** — сваляне на `.ics` или абонаментен линк `/api/plan/<токен>.ics`, който се обновява сам.
+4. **Имейл (по желание)** — нужни са `RESEND_API_KEY` и потвърден домейн в Resend (`RESEND_FROM`).
 
+## Как някой става администратор
+След като човекът се регистрира на сайта, в Supabase → SQL Editor:
 ```sql
-insert into public.admins (user_id)
-select id from auth.users where email = 'ИМЕЙЛ@ПРИМЕР.bg';
+update public.profiles set is_admin = true
+where id = (select id from auth.users where email = 'ИМЕЙЛ');
 ```
 
 ## Локално
-
 ```
-python3 -m http.server 8080
+cp .env.example .env.local   # попълни стойностите
+npm install
+npm run dev
+npm test                      # unit тестове за lib/plan.ts
+E2E_PASSWORD=... npm run test:e2e   # нужни са тестовите профили e2e-client@ / e2e-admin@example.test
 ```
-
-## Имейл напомняния (Resend)
-
-- Сървърната функция `supabase/functions/send-reminders` праща имейл със задачите за деня
-  в избрания от клиента час (българско време). Базата я вика на всеки 15 минути.
-- Всеки клиент получава най-много един имейл на ден; всеки имейл има линк за отписване.
-- Тайни на функцията (Supabase → Edge Functions → Secrets):
-  - `RESEND_API_KEY` — задължително.
-  - `RESEND_FROM` — подател, напр. `Just Clean <napomniane@твоят-домейн.bg>`. Домейнът трябва да е
-    потвърден в Resend. Без него се ползва `onboarding@resend.dev`, който праща само до твоя имейл в Resend.
-  - `SITE_URL` — адресът на сайта, за бутона „Отвори плана“.
-- Проверка какво е изпратено: `select * from public.reminder_log order by sent_at desc;`
