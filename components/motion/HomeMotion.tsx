@@ -31,7 +31,7 @@ export function HomeMotion({ c, products, services, prices, showcase, decor = []
   const group = withPhoto.slice(0, 5).map((p, i) => {
     if (i === 0) return { p, x: 0, r: -2, s: 1, z: 5 };
     const side = i % 2 ? -1 : 1, step = Math.ceil(i / 2);
-    return { p, x: side * 24 * step, r: side * (8 + step * 5), s: 1 - step * 0.14, z: 5 - step };
+    return { p, x: side * 28 * step, r: side * (6 + step * 3), s: 1, z: 5 - step };
   });
   // при два продукта стоят един до друг, симетрично около средата
   if (group.length === 2) { group[0] = { ...group[0], x: -16, r: -7 }; group[1] = { ...group[1], x: 16, r: 8, s: 1 }; }

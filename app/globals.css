@@ -403,3 +403,9 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
   .m-group { height: 62vw; margin-top: 8px; }
   .m-gi { width: 40%; margin-left: -20%; }
 }
+
+/* първи екран: всички продукти с еднаква височина */
+.m-group { height: clamp(280px, 34vw, 470px); }
+.m-gi { display: flex; justify-content: center; align-items: flex-end; }
+.m-gi .pv-img { height: 100%; width: auto; max-width: none; flex: none; }
+@media (max-width: 800px) { .m-group { height: 47vw; } }
