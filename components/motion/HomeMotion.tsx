@@ -23,7 +23,14 @@ const FLOATS: [number, 'l' | 'r', number, number, number, number][] = [
 export function HomeMotion({ c, products, services, prices, showcase }: { c: C; products: P[]; services: React.ReactNode; prices: React.ReactNode; showcase?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const withPhoto = products.filter((p) => p.image_url);
-  const hero = withPhoto[0];
+  // Група продукти на първия екран: главният по средата, останалите редуват ляво/дясно
+  const group = withPhoto.slice(0, 5).map((p, i) => {
+    if (i === 0) return { p, x: 0, r: -2, s: 1, z: 5 };
+    const side = i % 2 ? -1 : 1, step = Math.ceil(i / 2);
+    return { p, x: side * 24 * step, r: side * (8 + step * 5), s: 1 - step * 0.14, z: 5 - step };
+  });
+  // при два продукта стоят един до друг, симетрично около средата
+  if (group.length === 2) { group[0] = { ...group[0], x: -16, r: -7 }; group[1] = { ...group[1], x: 16, r: 8, s: 1 }; }
   const values = c.values.split(',').map((v) => v.trim()).filter(Boolean);
   const statement = c.statement.split(' ');
   const word = 'JUST CLEAN';
@@ -39,9 +46,14 @@ export function HomeMotion({ c, products, services, prices, showcase }: { c: C; 
       gsap.from('.m-hero .cap, .m-hero .m-title, .m-hero .lead, .m-hero .btns, .m-hero .kl', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.45 });
 
       // Продуктът на първия екран: появява се плавно (без падане), леко „диша“ и се върти при скролване
-      gsap.from('.m-stage', { opacity: 0, scale: 0.85, y: 30, duration: 1.2, ease: 'power3.out', delay: 0.3 });
-      gsap.to('.m-stage .pv', { y: -14, rotate: 3, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-      gsap.to('.m-stage', { rotate: wide ? 22 : 14, yPercent: 25, scale: 0.9, ease: 'none', scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      const items = gsap.utils.toArray<HTMLElement>('.m-gi');
+      items.forEach((el, i) => {
+        const r = Number(el.dataset.r), x = Number(el.dataset.x);
+        gsap.from(el, { opacity: 0, y: 50, scale: 0.8, duration: 1.2, ease: 'power3.out', delay: 0.25 + i * 0.12 });
+        gsap.to(el.querySelector('.pv'), { y: -12 - i * 3, rotate: i % 2 ? -3 : 3, duration: 2.4 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.3 });
+        // при скролване групата се разтваря като ветрило
+        gsap.to(el, { rotate: r * 1.8 + (i ? 0 : (wide ? 14 : 8)), xPercent: (x === 0 ? 0 : Math.sign(x)) * (wide ? 40 : 18) + (i ? 0 : 0), yPercent: 18 + i * 4, ease: 'none', scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      });
 
       // 2) При скролване логото се отдалечава
       gsap.to('.m-word', { yPercent: -35, scale: 0.92, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
@@ -139,7 +151,16 @@ export function HomeMotion({ c, products, services, prices, showcase }: { c: C; 
       <section className="m-hero" aria-labelledby="hero-h">
         <p className="cap">{c.hero_kicker}</p>
         <div className="m-word" aria-hidden="true">{[...word].map((ch, i) => <span key={i}>{ch === ' ' ? ' ' : ch}</span>)}</div>
-        {hero && <Link href={`/magazin/${hero.id}`} className="m-stage" aria-label={hero.name}><ProductVisual src={hero.image_url} name={hero.name} /></Link>}
+        {group.length > 0 && (
+          <div className="m-group">
+            {group.map(({ p, x, r, s: sc, z }) => (
+              <Link key={p.id} href={`/magazin/${p.id}`} className="m-gi" aria-label={p.name} data-x={x} data-r={r}
+                style={{ left: `calc(50% + ${x}%)`, zIndex: z, rotate: `${r}deg`, scale: String(sc) }}>
+                <ProductVisual src={p.image_url} name={p.name} />
+              </Link>
+            ))}
+          </div>
+        )}
         <h1 id="hero-h" className="h2 m-title pre">{c.hero_title}</h1>
         <p className="lead">{c.hero_lead}</p>
         <div className="btns">
