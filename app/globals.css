@@ -242,3 +242,80 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
   .stack td.n { text-align: left; }
 }
 .hero + .sec { border-top: 0; padding-top: 0; }
+
+/* ── Движеща се начална страница и продукти (черно и бяло) ── */
+.pv { display: block; width: 100%; height: 100%; user-select: none; }
+.pv-img { object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .18)); }
+.pv-ph { border: var(--line); border-radius: 28px; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px; text-align: center; }
+.pv-ph span { border: var(--line); border-radius: 999px; padding: 8px 14px; font-size: 11px; letter-spacing: .25em; }
+.pv-ph b { font-weight: 600; font-size: 15px; letter-spacing: -.01em; line-height: 1.3; max-width: 22ch; }
+
+.motion { overflow-x: clip; }
+.m-hero { position: relative; text-align: center; padding: clamp(40px, 5vw, 72px) var(--pad) clamp(72px, 8vw, 120px); min-height: 100svh; display: flex; flex-direction: column; align-items: center; }
+.m-hero .cap { margin-bottom: clamp(16px, 2vw, 28px); }
+.m-word { font-family: var(--font-unbounded), sans-serif; font-weight: 600; font-size: clamp(40px, 11.4vw, 190px); line-height: .9; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; padding: .06em 0; transform-origin: center top; }
+.m-word span { display: inline-block; will-change: transform; }
+.m-stage { position: relative; z-index: 2; display: block; width: clamp(180px, 22vw, 320px); aspect-ratio: 3 / 4; margin: clamp(-90px, -5vw, -40px) auto 0; will-change: transform; text-decoration: none; }
+.m-stage .pv-ph { transform: rotate(-8deg); }
+.m-title { margin-top: clamp(28px, 4vw, 56px); }
+.m-hero .lead { margin: 22px auto 34px; }
+.m-hero .kl { margin-top: clamp(32px, 4vw, 56px); }
+
+.m-statement { border-top: var(--line); padding: clamp(96px, 14vw, 200px) var(--pad); }
+.m-statement p { font-weight: 600; font-size: clamp(36px, 6.4vw, 96px); letter-spacing: -.045em; line-height: 1.04; max-width: 1200px; margin: 0 auto; text-align: center; text-wrap: balance; }
+
+.m-marquee { background: var(--ink); color: var(--bg); overflow: hidden; padding: clamp(18px, 2.4vw, 30px) 0; border-block: var(--line); }
+.m-track { display: flex; width: max-content; white-space: nowrap; font-weight: 600; font-size: clamp(28px, 4.4vw, 64px); letter-spacing: -.03em; }
+.m-track span { padding-right: .4em; }
+
+.m-pills { display: grid; gap: 16px; max-width: 1100px; margin: 0 auto; overflow: hidden; padding: 24px 0; }
+.m-pill { border: var(--line); border-radius: 999px; padding: clamp(16px, 2vw, 26px) clamp(24px, 3vw, 44px); font-size: clamp(18px, 2vw, 26px); font-weight: 600; letter-spacing: -.02em; background: var(--bg); justify-self: center; max-width: 100%; text-wrap: balance; }
+.m-pill b { font-weight: 700; margin-right: .4em; }
+.m-pill.k { background: var(--ink); color: var(--bg); }
+.m-pill:nth-child(odd) { justify-self: start; }
+.m-pill:nth-child(even) { justify-self: end; }
+
+.m-shop { border-top: var(--line); padding: clamp(56px, 6vw, 88px) 0; overflow: hidden; }
+.m-shop-head { text-align: center; padding: 0 var(--pad); margin-bottom: clamp(28px, 4vw, 56px); }
+.m-shop-head .cap { margin-bottom: 18px; }
+.m-shop-head p { margin: 16px auto 0; max-width: 560px; font-size: 18px; }
+.m-htrack { display: flex; gap: clamp(20px, 2.4vw, 36px); padding: 0 var(--pad); width: max-content; will-change: transform; }
+.m-card { width: clamp(240px, 24vw, 340px); flex: none; text-align: left; }
+.m-vis { display: block; aspect-ratio: 1; padding: 6%; }
+.m-more { display: flex; align-items: center; justify-content: center; border: var(--line); border-radius: 28px; aspect-ratio: 1; }
+
+.m-burst { border-top: var(--line); position: relative; min-height: 120svh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 var(--pad); }
+.m-burst-items { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.m-burst-items .pv { position: absolute; width: clamp(90px, 11vw, 160px); height: auto; aspect-ratio: 3 / 4; }
+.m-burst-items .pv-ph b { font-size: 11px; }
+.m-burst .cod { position: relative; z-index: 2; background: var(--bg); margin: 0; }
+
+.m-cta h2 { will-change: transform; }
+
+/* продукт */
+.pd-hero { position: relative; min-height: 92svh; display: grid; place-items: center; overflow: hidden; padding: clamp(32px, 4vw, 56px) var(--pad); text-align: center; }
+.pd-name { position: absolute; inset: auto 0 18%; font-family: var(--font-unbounded), sans-serif; font-weight: 600; font-size: clamp(44px, 10vw, 170px); line-height: .92; letter-spacing: -.02em; white-space: nowrap; opacity: .1; pointer-events: none; }
+.pd-vis { position: relative; z-index: 2; width: clamp(220px, 30vw, 420px); aspect-ratio: 3 / 4; will-change: transform; }
+.pd-meta { position: relative; z-index: 2; margin-top: 18px; }
+.pd-meta h1 { font-size: clamp(32px, 4.4vw, 60px); letter-spacing: -.04em; }
+.pd-meta .price { font-size: clamp(28px, 3vw, 40px); font-weight: 600; letter-spacing: -.03em; margin: 10px 0 22px; }
+.pd-body { border-top: var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding: clamp(56px, 7vw, 110px) var(--pad); max-width: 1280px; margin: 0 auto; text-align: left; }
+.pd-body p { font-size: 18px; line-height: 1.75; }
+.pd-facts { display: grid; }
+.pd-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: var(--line); font-size: 17px; }
+.pd-facts div:first-child { border-top: var(--line); }
+.pd-buy { position: sticky; bottom: 0; z-index: 5; background: var(--bg); border-top: var(--line); display: none; }
+.pd-buy .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; }
+
+@media (max-width: 800px) {
+  .m-stage { width: 58vw; margin-top: -24px; }
+  .m-htrack { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .m-card { scroll-snap-align: center; width: 74vw; }
+  .m-pill:nth-child(n) { justify-self: stretch; text-align: center; border-radius: 28px; }
+  .pd-body { grid-template-columns: 1fr; }
+  .pd-buy { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-burst { min-height: 0; padding-block: 96px; }
+  .m-burst-items { display: none; }
+}

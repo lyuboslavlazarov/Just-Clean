@@ -137,6 +137,7 @@ export async function saveProduct(_: State, f: FormData): Promise<State> {
     description: str(f, 'description', 4000) || null, price: Math.round(price * 100) / 100, active: bool(f, 'active'), featured: bool(f, 'featured'), sort: num(f, 'sort') ?? 0,
   };
   if (!row.name) return { error: 'Попълни име.' };
+  if (row.active && !(price > 0)) return { error: 'Въведи цена, преди да активираш продукта.' };
   const file = f.get('file');
   if (file instanceof File && file.size) {
     const fd = new FormData(); fd.set('file', file); fd.set('folder', 'products');
