@@ -21,3 +21,15 @@ select id from auth.users where email = 'ИМЕЙЛ@ПРИМЕР.bg';
 ```
 python3 -m http.server 8080
 ```
+
+## Имейл напомняния (Resend)
+
+- Сървърната функция `supabase/functions/send-reminders` праща имейл със задачите за деня
+  в избрания от клиента час (българско време). Базата я вика на всеки 15 минути.
+- Всеки клиент получава най-много един имейл на ден; всеки имейл има линк за отписване.
+- Тайни на функцията (Supabase → Edge Functions → Secrets):
+  - `RESEND_API_KEY` — задължително.
+  - `RESEND_FROM` — подател, напр. `Just Clean <napomniane@твоят-домейн.bg>`. Домейнът трябва да е
+    потвърден в Resend. Без него се ползва `onboarding@resend.dev`, който праща само до твоя имейл в Resend.
+  - `SITE_URL` — адресът на сайта, за бутона „Отвори плана“.
+- Проверка какво е изпратено: `select * from public.reminder_log order by sent_at desc;`

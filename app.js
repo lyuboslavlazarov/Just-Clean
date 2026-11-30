@@ -44,18 +44,30 @@ function persist() {
   if (!user || !C) return;
   clearTimeout(saveT);
   saveT = setTimeout(async () => {
-    const { error } = await sb.from('plans').upsert({ user_id: user.id, survey: C, overrides: over, done, updated_at: new Date().toISOString() });
+    const { error } = await sb.from('plans').upsert({ user_id: user.id, survey: C, overrides: over, done, email_reminders: C.emailRem !== false, schedule: schedule(), updated_at: new Date().toISOString() });
     if (error) toast('Планът не се записа. Провери връзката.');
   }, 400);
 }
 async function pullPlan() {
   const { data, error } = await sb.from('plans').select('*').eq('user_id', user.id).maybeSingle();
   if (error) { toast('Планът не се зареди.'); return }
-  if (data) { C = data.survey; over = data.overrides || {}; done = data.done || {}; save('jc_c', C); save('jc_over', over); save('jc_done', done) }
+  if (data) { C = { ...data.survey, emailRem: data.email_reminders }; over = data.overrides || {}; done = data.done || {}; save('jc_c', C); save('jc_over', over); save('jc_done', done) }
   else if (C) persist(); // first login: upload the plan made before logging in
 }
+// Графикът от днес нататък, за имейл напомнянията: { 'YYYY-MM-DD': [{ n, room, p, min }] }
+function schedule() {
+  if (!plan) build();
+  const today = ymd(new Date()), out = {};
+  for (const k in plan.map) {
+    if (k < today || !plan.map[k].length) continue;
+    out[k] = plan.map[k].map(key => { const x = plan.inst[key]; return { n: x.t.n, room: x.room, p: pName(x.t.p), min: mins(key) } });
+  }
+  return out;
+}
 function syncNote() {
-  $('syncNote').textContent = user ? 'Планът се пази в профила ти.' : 'Планът се пази само в този браузър. Влез, за да го имаш навсякъде.';
+  $('syncNote').textContent = user
+    ? 'Планът се пази в профила ти.' + (C?.emailRem !== false ? ` Напомнянията идват на ${user.email} в ${C?.remind || '09:00'} ч.` : '')
+    : 'Планът се пази само в този браузър. Влез, за да го имаш навсякъде и да получаваш напомняния по имейл.';
 }
 
 /* survey */
@@ -65,15 +77,15 @@ function drawSurvey() {
   Object.assign(counts, c.rooms);
   $('rooms').innerHTML = ROOMS.map(([id, l]) => `<div class="cnt"><b>${l}</b><span><button data-r="${id}" data-d="-1" aria-label="по-малко ${l}">−</button><b id="c_${id}">${counts[id] || 0}</b><button data-r="${id}" data-d="1" aria-label="повече ${l}">+</button></span></div>`).join('');
   $('wdays').innerHTML = WD.map((w, i) => `<button data-w="${i}" class="${c.wd.includes(i) ? 'on' : ''}" aria-pressed="${c.wd.includes(i)}">${w}</button>`).join('');
-  $('name').value = c.name; $('people').value = c.people; $('kids').checked = c.kids; $('pets').checked = c.pets; $('maxMin').value = c.maxMin; $('start').value = c.start; $('remind').value = c.remind;
+  $('name').value = c.name; $('people').value = c.people; $('kids').checked = c.kids; $('pets').checked = c.pets; $('maxMin').value = c.maxMin; $('start').value = c.start; $('remind').value = c.remind; $('emailRem').checked = c.emailRem !== false;
 }
 $('rooms').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = b.dataset.r; counts[r] = Math.max(0, Math.min(6, (counts[r] || 0) + Number(b.dataset.d))); $('c_' + r).textContent = counts[r] });
 $('wdays').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')) });
 $('gen').addEventListener('click', () => {
   const wd = [...document.querySelectorAll('#wdays button.on')].map(b => Number(b.dataset.w));
   if (!wd.length) { toast('Избери поне един ден'); return }
-  C = { rooms: { ...counts }, wd, maxMin: Number($('maxMin').value) || 60, start: $('start').value || ymd(new Date()), remind: $('remind').value || '09:00', name: $('name').value.trim(), people: Number($('people').value) || 1, kids: $('kids').checked, pets: $('pets').checked };
-  persist(); build(); show(); scrollTo(0, 0);
+  C = { rooms: { ...counts }, wd, maxMin: Number($('maxMin').value) || 60, start: $('start').value || ymd(new Date()), remind: $('remind').value || '09:00', name: $('name').value.trim(), people: Number($('people').value) || 1, kids: $('kids').checked, pets: $('pets').checked, emailRem: $('emailRem').checked };
+  build(); persist(); show(); scrollTo(0, 0);
 });
 
 /* generator */

@@ -44,6 +44,8 @@
     <label>Начало на плана<input id="start" type="date"></label>
     <label>Час за напомняне<input id="remind" type="time" value="09:00"></label>
    </div>
+   <label class="row" style="margin-top:16px"><input type="checkbox" id="emailRem" checked> Искам напомняния по имейл в дните за чистене</label>
+   <p class="note">Имейлите идват само ако си влязъл в профила си. Можеш да ги спреш по всяко време.</p>
   </div>
   <button class="btn b" id="gen" style="width:100%;margin:6px 0 60px">Създай годишния план</button>
  </div>
@@ -60,7 +62,7 @@
   </div>
   <div class="card"><h2 id="dname"></h2><div id="dtasks"></div></div>
   <div class="card"><h2>Задачите ми и времето им</h2><p class="note">Въведи колко минути ти отнема всяка задача. Промяната важи за цялата година.</p><div class="scroll"><table class="stack"><thead><tr><th>Задача</th><th>Помещение</th><th>Колко често</th><th>Препарат</th><th>Минути</th></tr></thead><tbody id="ttable"></tbody></table></div></div>
-  <div class="card" style="margin-bottom:60px"><h2>Препарати за годината</h2><div class="scroll"><table class="stack"><thead><tr><th>Препарат</th><th>Употреби за година</th></tr></thead><tbody id="ptable"></tbody></table></div><p class="note">Напомнянията идват от календара на телефона ти в избрания час.</p></div>
+  <div class="card" style="margin-bottom:60px"><h2>Препарати за годината</h2><div class="scroll"><table class="stack"><thead><tr><th>Препарат</th><th>Употреби за година</th></tr></thead><tbody id="ptable"></tbody></table></div><p class="note">Напомнянията идват по имейл и/или от календара на телефона ти в избрания час.</p></div>
  </div>
 </section>
 
