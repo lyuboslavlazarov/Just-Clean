@@ -365,27 +365,3 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
   .sc-slide { position: relative; }
 }
 
-/* черната секция: „мръсотията“ се пръска и показва чистия продукт */
-.sh { position: relative; z-index: 1; height: 100svh; min-height: 600px; background: var(--ink); color: var(--bg); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 var(--pad); perspective: 1200px; }
-.sh-mist { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-.sh-stage { position: relative; height: min(76svh, 640px); aspect-ratio: 3 / 4; justify-self: center; }
-.sh-prod { position: absolute; inset: 6%; display: block; z-index: 1; }
-.sh-prod img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(255, 255, 255, .22)) drop-shadow(0 30px 30px rgba(0, 0, 0, .6)); }
-.sh-slab { position: absolute; inset: 0; z-index: 3; transform-style: preserve-3d; }
-.sh-shard { position: absolute; inset: 0; background-size: 100% 100%; will-change: transform, opacity; border-radius: 6px; }
-.sh-cracks { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; }
-.sh-cracks path { fill: none; stroke: #fff; stroke-width: .5; vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
-.sh-copy { position: relative; z-index: 4; max-width: 520px; text-align: left; }
-.sh-copy .cap { margin-bottom: 18px; color: var(--bg); }
-.sh-copy h2 { color: var(--bg); font-size: clamp(38px, 5vw, 76px); }
-.sh-copy p { font-size: 18px; line-height: 1.6; margin: 18px 0 28px; color: var(--bg); }
-.sh-btn { background: var(--ink); color: var(--bg); border-color: var(--bg); }
-@media (max-width: 800px) {
-  .sh { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding-block: 24px; }
-  .sh-stage { height: 50svh; }
-  .sh-copy { text-align: center; margin: 0 auto; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sh { height: auto; padding-block: 80px; }
-  .sh-slab, .sh-mist { display: none; }
-}
