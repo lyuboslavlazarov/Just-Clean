@@ -1,4 +1,4 @@
-import { createClient } from './vendor/supabase.js';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 
 const { SUPABASE_URL, SUPABASE_KEY } = window.JC_CONFIG;
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
