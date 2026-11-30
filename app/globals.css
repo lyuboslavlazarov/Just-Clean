@@ -334,3 +334,33 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
   .m-float[style*='right'] { margin-right: -11vw; }
 }
 @media (prefers-reduced-motion: reduce) { .m-floats { display: none; } }
+
+/* продукт, сглобяван от ленти */
+.as { position: relative; width: 100%; height: 100%; }
+.as-slice { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; will-change: transform; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .14)); user-select: none; }
+.pd-hint { position: relative; z-index: 2; margin-top: 6px; }
+
+/* витрина на продуктите (застава при скролване) */
+.sc { position: relative; height: 100svh; min-height: 560px; border-top: var(--line); overflow: hidden; z-index: 1; background: var(--bg); }
+.sc-slide { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(24px, 4vw, 64px) var(--pad); }
+.sc-bg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-family: var(--font-unbounded), sans-serif; font-weight: 600; font-size: clamp(80px, 19vw, 320px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; opacity: .07; pointer-events: none; text-align: center; }
+.sc-stage { position: relative; z-index: 1; height: min(78svh, 680px); display: flex; align-items: center; justify-content: center; }
+.sc-stage a { display: block; height: 100%; }
+.sc-img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .2)); will-change: transform; user-select: none; }
+.sc-info { position: relative; z-index: 1; text-align: left; max-width: 520px; }
+.sc-info .cap { margin-bottom: 18px; }
+.sc-info h2 { font-size: clamp(34px, 4.4vw, 64px); }
+.sc-info h2 a { text-decoration: none; }
+.sc-size { font-size: 18px; margin-top: 10px; }
+.sc-price { font-size: clamp(30px, 3vw, 44px); font-weight: 600; letter-spacing: -.03em; margin: 18px 0 26px; }
+@media (max-width: 800px) {
+  .sc-slide { grid-template-columns: 1fr; grid-template-rows: 1fr auto; align-items: end; gap: 12px; text-align: center; }
+  .sc-stage { height: 46svh; }
+  .sc-info { text-align: center; margin: 0 auto 8px; }
+  .sc-info .btns { justify-content: center !important; }
+  .sc-price { margin: 8px 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc { height: auto; }
+  .sc-slide { position: relative; }
+}
