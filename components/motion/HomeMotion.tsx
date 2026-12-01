@@ -125,15 +125,6 @@ export function HomeMotion({ c, products, services, prices, showcase, decor = []
           gsap.from(el, { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
       }
 
-      // 11) „Дъжд“ от продукти — разпиляват се от центъра
-      gsap.utils.toArray<HTMLElement>('.m-burst .pv').forEach((el, i, all) => {
-        const a = (i / all.length) * Math.PI * 2;
-        gsap.fromTo(el, { x: 0, y: 0, rotate: 0, scale: 0.3, opacity: 0 }, {
-          x: Math.cos(a) * (wide ? 520 : 150), y: Math.sin(a) * (wide ? 260 : 220), rotate: (i % 2 ? 1 : -1) * (40 + i * 13), scale: 1, opacity: 1, ease: 'power2.out',
-          scrollTrigger: { trigger: '.m-burst', start: 'top 75%', end: 'center 40%', scrub: 0.8 },
-        });
-      });
-
       // 12) Финалът — огромният надпис се приближава
       gsap.fromTo('.m-cta h2', { scale: 0.7, opacity: 0.2 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.m-cta', start: 'top bottom', end: 'center center', scrub: true } });
     });
@@ -253,12 +244,9 @@ export function HomeMotion({ c, products, services, prices, showcase, decor = []
         </div>
       </section>
 
-      <section className="m-burst" aria-label={`${c.cod_bold} ${c.cod_text}`}>
-        <div className="m-burst-items" aria-hidden="true">
-          {withPhoto.length > 0 && Array.from({ length: 8 }, (_, i) => withPhoto[i % withPhoto.length]).map((p, i) => <ProductVisual key={i} src={p.image_url} name={p.name} />)}
-        </div>
+      <div className="m-cod">
         <div className="cod"><span><b>{c.cod_bold}</b> {c.cod_text}</span><Link href="/magazin" className="btn b s">Целият магазин →</Link></div>
-      </section>
+      </div>
 
       <section className="cta m-cta" aria-labelledby="cta-h">
         <h2 id="cta-h">{c.cta_title}</h2>

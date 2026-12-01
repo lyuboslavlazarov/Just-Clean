@@ -409,3 +409,7 @@ legend { font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-botto
 .m-gi { display: flex; justify-content: center; align-items: flex-end; }
 .m-gi .pv-img { height: 100%; width: auto; max-width: none; flex: none; }
 @media (max-width: 800px) { .m-group { height: 47vw; } }
+
+/* лента „Без онлайн плащане“ под магазина (без разпилени продукти) */
+.m-cod { position: relative; z-index: 1; text-align: center; padding: 0 var(--pad) clamp(56px, 7vw, 96px); }
+.m-cod .cod { margin: 0; background: var(--bg); }
