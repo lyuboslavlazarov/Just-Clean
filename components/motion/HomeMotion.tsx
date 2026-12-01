@@ -244,10 +244,6 @@ export function HomeMotion({ c, products, services, prices, showcase, decor = []
         </div>
       </section>
 
-      <div className="m-cod">
-        <div className="cod"><span><b>{c.cod_bold}</b> {c.cod_text}</span><Link href="/magazin" className="btn b s">Целият магазин →</Link></div>
-      </div>
-
       <section className="cta m-cta" aria-labelledby="cta-h">
         <h2 id="cta-h">{c.cta_title}</h2>
         <p className="lead">{c.cta_lead}</p>
